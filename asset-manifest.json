@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.50b4a3d1.css",
-    "main.js": "/portfolio/static/js/main.a961b6a7.js",
-    "static/js/453.a7d99afe.chunk.js": "/portfolio/static/js/453.a7d99afe.chunk.js",
-    "index.html": "/portfolio/index.html",
-    "main.50b4a3d1.css.map": "/portfolio/static/css/main.50b4a3d1.css.map",
-    "main.a961b6a7.js.map": "/portfolio/static/js/main.a961b6a7.js.map",
-    "453.a7d99afe.chunk.js.map": "/portfolio/static/js/453.a7d99afe.chunk.js.map"
+    "main.css": "/faiz_portfolio/static/css/main.50b4a3d1.css",
+    "main.js": "/faiz_portfolio/static/js/main.b927fd98.js",
+    "static/js/453.a7d99afe.chunk.js": "/faiz_portfolio/static/js/453.a7d99afe.chunk.js",
+    "index.html": "/faiz_portfolio/index.html",
+    "main.50b4a3d1.css.map": "/faiz_portfolio/static/css/main.50b4a3d1.css.map",
+    "main.b927fd98.js.map": "/faiz_portfolio/static/js/main.b927fd98.js.map",
+    "453.a7d99afe.chunk.js.map": "/faiz_portfolio/static/js/453.a7d99afe.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.50b4a3d1.css",
-    "static/js/main.a961b6a7.js"
+    "static/js/main.b927fd98.js"
   ]
 }
