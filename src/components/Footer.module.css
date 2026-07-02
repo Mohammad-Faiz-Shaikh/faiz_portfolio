@@ -1,0 +1,94 @@
+.footer {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8b5cf6, #22d3ee, #ec4899, transparent);
+  margin-bottom: 3rem;
+  opacity: 0.4;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.bracket {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.1rem;
+  color: #8b5cf6;
+}
+
+.name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  font-size: 0.78rem;
+  color: #3d3860;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.socialBtn {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b6490;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.socialBtn:hover {
+  color: #8b5cf6;
+  border-color: rgba(139,92,246,0.4);
+  background: rgba(139,92,246,0.08);
+  box-shadow: 0 0 16px rgba(139,92,246,0.2);
+}
+
+.copy {
+  font-size: 0.78rem;
+  color: #3d3860;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.heart {
+  color: #ec4899;
+  animation: pulse 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px #ec4899);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.25); }
+}

@@ -1,0 +1,136 @@
+.wrapper { display: flex; justify-content: center; }
+
+.card {
+  display: flex;
+  gap: 0;
+  max-width: 680px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.3s;
+  will-change: transform;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.15);
+}
+
+.card:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,92,246,0.4), 0 0 40px rgba(139,92,246,0.15);
+}
+
+/* Holographic overlay */
+.holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+  transition: background 0.1s;
+  mix-blend-mode: screen;
+}
+
+/* Image */
+.imgWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 220px;
+  overflow: hidden;
+  display: block;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.imgWrap:hover .img { transform: scale(1.06); }
+
+.imgOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139,92,246,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.imgWrap:hover .imgOverlay { opacity: 1; }
+.imgOverlay svg { font-size: 1.2rem; }
+
+/* Info */
+.info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.issuer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b6490;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ibmIcon { font-size: 1.4rem; color: #3b82f6; }
+
+.certTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #f0eeff;
+  line-height: 1.3;
+}
+
+.certSub {
+  font-size: 0.78rem;
+  color: #6b6490;
+  font-family: 'Fira Code', monospace;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-family: 'Fira Code', monospace;
+  background: rgba(139,92,246,0.1);
+  color: #c4b5fd;
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: 5px;
+  padding: 0.2rem 0.55rem;
+}
+
+.verifiedRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #22d3ee;
+  margin-top: auto;
+}
+
+.certIcon { color: #22d3ee; filter: drop-shadow(0 0 6px #22d3ee); }
+
+@media (max-width: 560px) {
+  .card { flex-direction: column; }
+  .imgWrap { width: 100%; height: 180px; }
+}

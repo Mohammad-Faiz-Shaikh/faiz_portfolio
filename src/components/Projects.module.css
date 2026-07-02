@@ -1,0 +1,213 @@
+.sectionWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 0;
+}
+
+.sectionWrap h2 { padding: 0 24px; }
+
+.hint {
+  text-align: center;
+  font-size: 0.75rem;
+  font-family: 'Fira Code', monospace;
+  color: #6b6490;
+  margin-bottom: 2rem;
+  letter-spacing: 0.08em;
+}
+
+/* ── Swiper overrides ── */
+.swiper {
+  width: 100%;
+  padding: 2rem 0 4rem !important;
+}
+
+.slide {
+  width: 360px !important;
+  height: auto;
+  opacity: 0.45;
+  transform: scale(0.88);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.swiper :global(.swiper-slide-active) {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+/* Pagination bullets */
+.swiper :global(.swiper-pagination-bullet) {
+  background: #6b6490;
+  opacity: 1;
+}
+
+.swiper :global(.swiper-pagination-bullet-active) {
+  background: #8b5cf6;
+  box-shadow: 0 0 8px #8b5cf6;
+}
+
+/* Navigation arrows */
+.swiper :global(.swiper-button-next),
+.swiper :global(.swiper-button-prev) {
+  color: #8b5cf6;
+  width: 36px;
+  height: 36px;
+  background: rgba(139,92,246,0.1);
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: 50%;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.swiper :global(.swiper-button-next)::after,
+.swiper :global(.swiper-button-prev)::after {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.swiper :global(.swiper-button-next):hover,
+.swiper :global(.swiper-button-prev):hover {
+  background: rgba(139,92,246,0.25);
+  box-shadow: 0 0 16px rgba(139,92,246,0.3);
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.3s;
+  will-change: transform;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  height: 100%;
+}
+
+.card:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--a1)44;
+}
+
+.featured {
+  border-color: rgba(139,92,246,0.3);
+  background: rgba(139,92,246,0.05);
+}
+
+.shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  transition: background 0.1s;
+}
+
+.topBar { height: 3px; width: 100%; position: relative; z-index: 2; }
+
+.body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.projIcon { font-size: 1.5rem; }
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.featuredBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fbbf24;
+  background: rgba(251,191,36,0.1);
+  border: 1px solid rgba(251,191,36,0.25);
+  border-radius: 5px;
+  padding: 0.15rem 0.5rem;
+  font-family: 'Fira Code', monospace;
+}
+
+.projLabel {
+  font-size: 0.68rem;
+  font-family: 'Fira Code', monospace;
+  font-weight: 500;
+  border: 1px solid;
+  border-radius: 5px;
+  padding: 0.15rem 0.5rem;
+}
+
+.title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f0eeff;
+  line-height: 1.3;
+}
+
+.desc {
+  font-size: 0.84rem;
+  color: #a89ec9;
+  line-height: 1.75;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  font-size: 0.68rem;
+  font-family: 'Fira Code', monospace;
+  background: rgba(255,255,255,0.04);
+  color: #6b6490;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px;
+  padding: 0.18rem 0.5rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.card:hover .tag { color: #a89ec9; border-color: rgba(255,255,255,0.12); }
+
+.links {
+  display: flex;
+  gap: 1.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b6490;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link:hover { color: #c4b5fd; }
+
+.bottomGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Light mode */
+[data-theme="light"] .title { color: #1e1b4b; }
+[data-theme="light"] .desc  { color: #4c3d8f; }
+[data-theme="light"] .hint  { color: #a89ec9; }
+[data-theme="light"] .swiper :global(.swiper-button-next),
+[data-theme="light"] .swiper :global(.swiper-button-prev) { color: #8b5cf6; }

@@ -1,0 +1,186 @@
+/* Stats row */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.2rem 0.5rem;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.statCard:hover {
+  border-color: rgba(139,92,246,0.4);
+  box-shadow: 0 0 24px rgba(139,92,246,0.12);
+}
+
+.statVal {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.statLbl {
+  font-size: 0.7rem;
+  color: #6b6490;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Main card */
+.card {
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.3s;
+  will-change: transform;
+  box-shadow: 0 0 0 1px rgba(139,92,246,0.1), 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.card:hover {
+  box-shadow: 0 0 0 1px rgba(139,92,246,0.3), 0 30px 80px rgba(139,92,246,0.15);
+}
+
+.cardInner {
+  display: flex;
+  gap: 3rem;
+  padding: 2.5rem;
+}
+
+/* Left */
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+.avatarSmall { position: relative; width: 120px; height: 120px; }
+
+.avatarSmall img {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid rgba(139,92,246,0.5);
+  position: relative;
+  z-index: 1;
+}
+
+.avatarGlow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #8b5cf6, #22d3ee, #ec4899, #8b5cf6);
+  animation: spin 5s linear infinite;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), white calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), white calc(100% - 2px));
+  z-index: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: #6b6490;
+}
+
+.meta svg { color: #8b5cf6; font-size: 0.7rem; }
+.greenIcon { color: #22c55e !important; }
+
+/* Right */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.bio { font-size: 0.95rem; color: #a89ec9; line-height: 1.8; }
+.bio strong { color: #f0eeff; }
+.hl { color: #8b5cf6; font-weight: 700; }
+
+/* Chips */
+.chips { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  flex: 1;
+  min-width: 140px;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+
+.chip:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--chip-color, #8b5cf6);
+  box-shadow: 0 0 20px rgba(139,92,246,0.15);
+}
+
+.chipIcon { font-size: 1.2rem; color: var(--chip-color, #8b5cf6); filter: drop-shadow(0 0 6px var(--chip-color, #8b5cf6)); }
+.chipLabel { font-size: 0.85rem; font-weight: 600; color: #e8e8f0; }
+.chipDesc  { font-size: 0.72rem; color: #6b6490; margin-top: 1px; }
+
+/* Ticker */
+.tickerWrap {
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  padding: 0.6rem 0;
+}
+
+.tickerItem {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  color: #6b6490;
+  margin: 0 1.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(139,92,246,0.15);
+  border-radius: 6px;
+  background: rgba(139,92,246,0.05);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.tickerItem:hover { color: #c4b5fd; }
+
+@media (max-width: 700px) {
+  .statsRow { grid-template-columns: repeat(2, 1fr); }
+  .cardInner { flex-direction: column; align-items: center; text-align: center; }
+  .right { align-items: center; }
+  .chips { justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .statsRow { grid-template-columns: repeat(2, 1fr); }
+}

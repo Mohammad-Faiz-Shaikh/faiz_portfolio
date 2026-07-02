@@ -1,0 +1,201 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 2.5rem;
+  transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+}
+
+.scrolled {
+  background: rgba(3,1,10,0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 1px 0 rgba(139,92,246,0.15), 0 8px 32px rgba(0,0,0,0.4);
+  padding: 1rem 2.5rem;
+}
+
+/* Logo */
+.logo { text-decoration: none; display: flex; align-items: center; gap: 1px; }
+.bracket { font-family: 'Fira Code', monospace; font-size: 1.2rem; color: #8b5cf6; }
+.logoName {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+/* Desktop nav */
+.desktop { display: flex; align-items: center; gap: 0.25rem; }
+
+.link {
+  position: relative;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #a89ec9;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.link:hover { color: #f0eeff; background: rgba(139,92,246,0.08); }
+.linkActive { color: #f0eeff; }
+
+.dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  box-shadow: 0 0 6px #8b5cf6;
+}
+
+/* Resume button */
+.resumeBtn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8b5cf6;
+  border: 1px solid rgba(139,92,246,0.4);
+  border-radius: 8px;
+  padding: 0.4rem 1rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.resumeBtn:hover {
+  background: rgba(139,92,246,0.15);
+  color: #c4b5fd;
+  box-shadow: 0 0 16px rgba(139,92,246,0.3);
+}
+
+/* Hamburger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 10;
+}
+
+.bLine {
+  display: block;
+  width: 22px; height: 2px;
+  background: #a89ec9;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s, background 0.3s;
+  transform-origin: center;
+}
+
+.bLine1o { transform: translateY(7px) rotate(45deg); background: #8b5cf6; }
+.bLine2o { opacity: 0; }
+.bLine3o { transform: translateY(-7px) rotate(-45deg); background: #8b5cf6; }
+
+/* Mobile drawer */
+.drawer {
+  position: absolute;
+  top: 100%; left: 0; right: 0;
+  background: rgba(7,4,26,0.97);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(139,92,246,0.15);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2.5rem;
+  gap: 0.25rem;
+}
+
+.drawerLink {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #a89ec9;
+  text-decoration: none;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: color 0.2s;
+}
+
+.drawerLink:hover { color: #8b5cf6; }
+.drawerNum { font-family: 'Fira Code', monospace; font-size: 0.75rem; color: #8b5cf6; margin-right: 0.5rem; }
+
+@media (max-width: 860px) {
+  .desktop { display: none; }
+  .resumeBtn { display: none; }
+  .burger { display: flex; }
+}
+
+/* ── Theme toggle & right group ── */
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.themeBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.themeBtn:hover {
+  background: rgba(139,92,246,0.15);
+  border-color: rgba(139,92,246,0.4);
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* Light mode navbar overrides */
+[data-theme="light"] .nav {
+  color: #1e1b4b;
+}
+
+[data-theme="light"] .scrolled {
+  background: rgba(245,243,255,0.88);
+  box-shadow: 0 1px 0 rgba(139,92,246,0.12), 0 8px 32px rgba(139,92,246,0.08);
+}
+
+[data-theme="light"] .link { color: #4c3d8f; }
+[data-theme="light"] .link:hover { color: #1e1b4b; background: rgba(139,92,246,0.08); }
+[data-theme="light"] .linkActive { color: #1e1b4b; }
+
+[data-theme="light"] .resumeBtn {
+  color: #8b5cf6;
+  border-color: rgba(139,92,246,0.35);
+}
+
+[data-theme="light"] .resumeBtn:hover {
+  background: rgba(139,92,246,0.1);
+}
+
+[data-theme="light"] .themeBtn {
+  background: rgba(139,92,246,0.08);
+  border-color: rgba(139,92,246,0.2);
+}
+
+[data-theme="light"] .drawer {
+  background: rgba(245,243,255,0.97);
+  border-bottom-color: rgba(139,92,246,0.12);
+}
+
+[data-theme="light"] .drawerLink { color: #4c3d8f; }
+[data-theme="light"] .drawerLink:hover { color: #8b5cf6; }
+
+[data-theme="light"] .bLine { background: #4c3d8f; }
