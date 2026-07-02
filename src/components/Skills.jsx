@@ -151,6 +151,7 @@ export default function Skills() {
             slidesPerView={1.2}
             spaceBetween={24}
             grabCursor
+            loop
             centeredSlides
             pagination={{ clickable: true, dynamicBullets: true }}
             navigation

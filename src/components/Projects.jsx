@@ -178,6 +178,7 @@ export default function Projects() {
             modules={[EffectCoverflow, Pagination, Navigation, Autoplay]}
             effect="coverflow"
             grabCursor
+            loop
             centeredSlides
             slidesPerView="auto"
             coverflowEffect={{

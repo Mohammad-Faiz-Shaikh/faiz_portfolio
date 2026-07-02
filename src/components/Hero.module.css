@@ -352,8 +352,8 @@
 
 /* ── Responsive ── */
 @media (max-width: 860px) {
-  .content { flex-direction: column; gap: 2.5rem; text-align: center; }
-  .textBlock { align-items: center; }
+  .content { flex-direction: column; gap: 2rem; text-align: center; }
+  .textBlock { align-items: center; width: 100%; }
   .tagline { text-align: center; }
   .stats { justify-content: center; }
   .buttons { justify-content: center; }
@@ -361,8 +361,25 @@
   .roleRow { justify-content: center; }
 }
 
-@media (max-width: 480px) {
-  .avatarZone { width: 160px; height: 160px; }
-  .avatar { width: 150px; height: 150px; }
+@media (max-width: 600px) {
+  .hero { padding: 90px 16px 60px; }
+  .content { gap: 1.5rem; }
+  .avatarZone { width: 140px; height: 140px; }
+  .avatar { width: 130px; height: 130px; }
   .ring2, .ring3 { display: none; }
+  .name { font-size: clamp(2rem, 8vw, 2.8rem); letter-spacing: -0.02em; }
+  .tagline { font-size: 0.9rem; }
+  .stats { gap: 1.2rem; }
+  .statVal { font-size: 1.3rem; }
+  .buttons { flex-direction: column; align-items: center; width: 100%; }
+  .btnPrimary, .btnGhost { width: 100%; justify-content: center; }
+  .roleRow { flex-wrap: wrap; height: auto; min-height: 2rem; }
+  .role { font-size: 0.9rem; }
+  .scrollCue { display: none; }
+}
+
+@media (max-width: 360px) {
+  .name { font-size: 1.8rem; }
+  .avatarZone { width: 110px; height: 110px; }
+  .avatar { width: 100px; height: 100px; }
 }
